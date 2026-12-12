@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the-gear-verdict-12l1m3.freebuff.site/sitemap.xml
