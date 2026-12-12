@@ -26,3 +26,21 @@ edited directly and uploaded as they are.
 ## Deploy
 
 Upload `site/` with the manifest. Nothing to compile.
+
+## Run the funnel report and open the dashboard
+
+`docs/funnel.md` names the six funnel stages, the tracking ID per page and where to create them.
+
+1. In Associates Central, open Reports → Download Reports → Tracking ID Summary and download the file.
+2. Run the script on it:
+
+```
+python3 tools/funnel_report.py report.txt --json dashboard/funnel-data.json
+```
+
+3. Open `dashboard/index.html` in a browser. It prints the leak line, the six stages and one row per
+   tracking ID. With no `funnel-data.json` it says "No numbers yet" and shows no figures.
+
+The script uses only the Python standard library. A fake report for a test run is in
+`tools/samples/sample-associates-report.csv`; add `--sample` so the dashboard marks those numbers as
+fake. The dashboard sits outside `site/`, so a deploy never publishes it.
