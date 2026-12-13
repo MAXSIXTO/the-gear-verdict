@@ -87,12 +87,12 @@ footer{margin-top:1.5rem;font-size:.8rem;color:var(--muted)}
 
 <script>
 const PAGE_NAMES = {
-  "maxmoneysix-20": "Hub (front door)",
-  "maxmoneysix-20-esp": "Home espresso & coffee",
-  "maxmoneysix-20-vac": "Robot vacuums & smart home",
-  "maxmoneysix-20-pow": "Portable power & solar",
-  "maxmoneysix-20-sec": "Home security & smart cameras",
-  "maxmoneysix-20-gen": "Home backup generators"
+  "maxmoneysix-20": "Shared site tag",
+  "maxmoneysix-20-esp-20": "Home espresso & coffee",
+  "maxmoneysix-20-vac-20": "Robot vacuums & smart home",
+  "maxmoneysix-20-pow-20": "Portable power & solar",
+  "maxmoneysix-20-sec-20": "Home security & smart cameras",
+  "maxmoneysix-20-gen-20": "Home backup generators"
 };
 
 const STAGES = [
@@ -189,7 +189,8 @@ function renderData(data) {
   let html = rows.map(function (row) {
     return '<article class="prow"><div class="head">' +
       '<span class="id">' + row.tracking_id + "</span>" +
-      '<span class="pg">' + (PAGE_NAMES[row.tracking_id] || row.page || "Not mapped") + "</span></div>" +
+      '<span class="pg">' + (PAGE_NAMES[row.tracking_id] ||
+        (sample && PAGE_NAMES[row.tracking_id + "-20"]) || row.page || "Not mapped") + "</span></div>" +
       figures(row) +
       '<p class="leakline">' + leakLine(row.clicks, row.ordered) + "</p></article>";
   }).join("");

@@ -3,7 +3,7 @@
 Written 2026-12-12 for https://the-gear-verdict-12l1m3.freebuff.site
 
 The site: 8 pages, 37 products, 74 Amazon link instances, every one tagged `maxmoneysix-20`.
-Affiliate ID: `maxmoneysix-20`. The Associates account is **not approved yet**: it needs 3 sales in 180 days.
+The original store ID is `maxmoneysix-20`. The five category tracking IDs below were verified in Associates Central.
 
 ## In one line
 
@@ -19,8 +19,8 @@ two of the six leave a number behind.
 | 2 | Page on the site | Opens the hub or a niche page | Understand the promise in 5 seconds, pick a niche | Hub with 5 category tiles and one top pick each | No page-view count. No photo and no price on any card, so the promise is words only. |
 | 3 | Niche page | Compares the picks in one category | Choose one product | Leaderboard, picks, method note | Sizes are uneven: 36 of the 74 links are on robot vacuums, 2 on security cameras, and the hub itself has 0 Amazon links. A short page cannot earn like a long one. |
 | 4 | Product card | Reads one card and decides | Click the button | Role label, one-line verdict, evidence numbers, one button | 0 of 37 cards have a photo. 0 of 37 have a spec line. No price is allowed by house rule, so the card asks for a click with the least proof of any stage. |
-| 5 | Click to Amazon | Lands on the Amazon detail page | Arrive on the right product | Tagged link with `rel="nofollow sponsored noopener"` | Clicks are counted by Amazon, but the tag is the same on all 5 niches, so the report cannot say which page earned. Fixed in the section below. |
-| 6 | Sale | Orders in the 24-hour cookie, item ships, commission posts | 3 sales in 180 days | Nothing can convert yet | The account is not approved and the site is not listed in it. Until both are true the stage is closed, not weak: 0 of 3 sales. |
+| 5 | Click to Amazon | Lands on the Amazon detail page | Arrive on the right product | Tagged link with `rel="nofollow sponsored noopener"` | Clicks are counted by Amazon, but the tag is the same on all 5 niches, so the report cannot say which page earned. Per-category attribution becomes available after the corresponding links are updated. |
+| 6 | Sale | Orders through Amazon, item ships, commission posts | Measure qualifying orders and earnings | Associates Central reports orders, shipped items and earnings | Load a Tracking ID Summary to see actual results. |
 
 ## The weakest stage
 
@@ -33,48 +33,29 @@ must decide, and it carries the least proof:
 - The hub, which is the front door, ends in **0** Amazon links. It can only pass people to a
   niche page. Every extra hop is a place to lose them.
 
-**Stage 6 is not weak, it is shut.** A sale cannot happen at all while the account is
-unapproved and the origin is not listed on the account. 3 sales in 180 days is the bar and the
-count is 0. Nothing else on this page matters until that is open, which is why the owner steps
-below put it first.
-
-Two numbers are missing that would settle the question: page views (stage 2 and 3) and clicks
-(stage 5, now measured). No clicks have been recorded yet, so no rate on this funnel is known.
-Every figure above is a count of what is built, not of what people did.
+Page views and Amazon clicks would help quantify where readers drop off. Calculate the rates once both sources have reported data.
 
 ## Make it measurable: one tracking ID per page
 
 Amazon reports **clicks, items ordered, items shipped and earnings per tracking ID**. One
 account can hold many tracking IDs, so the report becomes a per-page scoreboard for free.
 
-The hub keeps `maxmoneysix-20`, so no existing link breaks. Each of the five niche pages gets a new
-ID. Every ID is 19 characters; Amazon allows a tracking ID of up to 20 characters, letters, digits
-and hyphens.
+All current links use the original `maxmoneysix-20` tag. Amazon appended its U.S. `-20` suffix to each submitted category name. The table contains the full IDs shown in Associates Central.
 
 | Tracking ID | Page | File | Amazon links to retag |
 |---|---|---|---|
 | `maxmoneysix-20` | Hub (front door) | `site/index.html` | 0 (no Amazon links on the hub) |
-| `maxmoneysix-20-esp` | Home espresso & coffee | `site/home-espresso-coffee/index.html` | 8 |
-| `maxmoneysix-20-vac` | Robot vacuums & smart home | `site/robot-vacuums-smart-home/index.html` | 36 |
-| `maxmoneysix-20-pow` | Portable power & solar | `site/portable-power-solar/index.html` | 18 |
-| `maxmoneysix-20-sec` | Home security & smart cameras | `site/home-security-smart-cameras/index.html` | 2 |
-| `maxmoneysix-20-gen` | Home backup generators | `site/home-backup-generators/index.html` | 10 |
+| `maxmoneysix-20-esp-20` | Home espresso & coffee | `site/home-espresso-coffee/index.html` | 8 |
+| `maxmoneysix-20-vac-20` | Robot vacuums & smart home | `site/robot-vacuums-smart-home/index.html` | 36 |
+| `maxmoneysix-20-pow-20` | Portable power & solar | `site/portable-power-solar/index.html` | 18 |
+| `maxmoneysix-20-sec-20` | Home security & smart cameras | `site/home-security-smart-cameras/index.html` | 2 |
+| `maxmoneysix-20-gen-20` | Home backup generators | `site/home-backup-generators/index.html` | 10 |
 
-### Where to create them
+### Verify the IDs in Amazon
 
-Associates Central → **Account Settings** → **Manage Your Tracking IDs** → **Add Tracking ID**.
-In some accounts the section is called **Tracking IDs** and sits on the Account Settings page.
-Type each ID exactly as written above, character for character. Create all five, then check the
-list shows five new rows next to the existing `maxmoneysix-20`.
-
-If the option is not there before approval, create the IDs on the day approval lands. Do not
-wait for clicks to grow first: a click tagged with an ID that already exists is measured, a
-click tagged with an ID that does not exist is lost.
-
-**No live link changes until the IDs exist.** After the five rows exist, the retag is one
-string replacement per page (`?tag=maxmoneysix-20` → `?tag=maxmoneysix-20-esp`, and so on),
-followed by one deploy and a check that every link still answers with `rel="nofollow sponsored noopener"`.
-The hub has no Amazon links, so the hub ID only matters if cards are added there later.
+Open Associates Central → **Account Settings** → **Manage Your Tracking IDs**. The list shows
+the original ID and all five category IDs. Use the complete values in the table for any future
+link updates. The live audit found 74 links using the original tag across the five category pages.
 
 ## Read the numbers
 
@@ -95,24 +76,11 @@ and writes the JSON the dashboard reads. If a column is missing it stops and nam
 the headers it did find. `--sample` marks the output as fake so the dashboard prints a sample
 warning.
 
-## The one thing that blocks everything
+## Site registration
 
-Amazon only counts traffic for a site that is listed on the owner's account. That step is the
-owner's, not mine.
-
-1. Associates Central → **Account Settings** → **Manage Your Websites** → **Add Website**.
-2. Paste `https://the-gear-verdict-12l1m3.freebuff.site` — the origin only, no path, no trailing slash.
-3. Save, and wait until the site shows as approved before posting a single link.
-
-If Amazon asks for a description or topics, answer: independent product reviews and comparisons —
-robot vacuums and smart home, espresso and coffee, portable power and solar, home security cameras,
-home backup generators.
-
-Checked 2026-12-12: all 8 live pages return 200, every page carries
-`https://the-gear-verdict-12l1m3.freebuff.site` as its canonical, the sitemap lists all 8 URLs on
-that same origin, `robots.txt` points at that sitemap, every page carries the disclosure twice, and
-all 74 Amazon links carry `tag=maxmoneysix-20` with `rel="nofollow sponsored noopener"`. Nothing to
-fix on the site for this step.
+Amazon confirmed the website list update on 2026-12-12 and displayed
+`https://the-gear-verdict-12l1m3.freebuff.site` in the saved list. To review it, open Associates Central
+→ **Account Settings** → **Edit Your Website, Mobile App, and Alexa Skill List**.
 
 ## What is not measured yet
 
@@ -121,18 +89,11 @@ site loads no tracker (house rule: no third-party script). A free, cookieless an
 the site would fill stages 2 and 3, and platform view counts cover stage 1. Both are optional and
 neither is installed.
 
-## Owner steps, in this order
+## Collect the first report
 
-1. Add the site origin to **Manage Your Websites** (the three lines above). Nothing else works first.
-2. Create the five tracking IDs in **Manage Your Tracking IDs**.
-3. Tell me the week the IDs are live. I retag the 74 links, deploy, and verify.
-4. Post the first video or pin, with "link in bio" pointing at the hub or the best niche page.
-5. After 3 days, download the Tracking ID Summary and open the dashboard. The first report tells
-   us whether the card or the niche page loses more people.
-
-## Free options, not done
-
-- Cloudflare Web Analytics or GA4 (free) for page views on stages 2 and 3. Needs a snippet on
-  every page; the site currently loads no third-party script.
-- Post-approval, Amazon SiteStripe and the "Link Type" report add nothing here; the tracking ID
-  report already answers the question.
+1. Download the Tracking ID Summary from Associates Central.
+2. Load the report in the dashboard. While all links use the original tag, its row represents
+   aggregate activity across the site.
+3. For page views and visits, [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/)
+   is a free option. It needs a JavaScript beacon on this host, and the site's current policy
+   excludes third-party scripts.
