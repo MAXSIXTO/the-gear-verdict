@@ -7,6 +7,8 @@
 <meta name="description" content="How these comparison pages are built, what we check, and what we never claim.">
 <link rel="canonical" href="https://the-gear-verdict-12l1m3.freebuff.site/about/">
 <link rel="stylesheet" href="../assets/styles.css">
+<!-- Google Analytics 4: the measurement ID and every event live in one shared file. -->
+<script src="../assets/analytics.js"></script>
 <style>:root{--ink:#111827;--muted:#616b7c;--line:#e4e7ec;--card:#ffffff;--bg:#f6f7f9;
 --accent:#0f6b52;--accent-ink:#ffffff;--highlight:#fff7ed;--radius:14px}
 *{box-sizing:border-box}
@@ -285,97 +287,5 @@ border-right:1px solid var(--line)}
   <p>Built by The Gear Verdict · about · updated 2026-12-12. <a class="link" href="../">All comparisons</a></p>
   <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
 </div></footer>
-<script id="tgv-analytics" type="application/json" data-analytics="1">{"endpoint":"","ga4":"","niche_slug":"about"}</script>
-<script>(function(){
-"use strict";
-var node=document.getElementById("tgv-analytics");
-if(!node){return;}
-var cfg={};
-try{cfg=JSON.parse(node.textContent||node.innerHTML||"{}");}catch(err){cfg={};}
-var slug=String(cfg.niche_slug||"hub");
-var endpoint=String(cfg.endpoint||"");
-var ga4=String(cfg.ga4||"");
-if(!endpoint&&!ga4){return;}
-function param(name){
-var found=new RegExp("[?&]"+name+"=([^&#]*)").exec(String(window.location.search||""));
-return found?decodeURIComponent(found[1].replace(/\+/g," ")):"";
-}
-function toGa4(name,extra){
-if(!ga4){return;}
-try{window.gtag("event",name,extra||{});}catch(err){}
-}
-function send(name,extra){
-extra=extra||{};
-if(name!=="page_view"){try{toGa4(name,extra);}catch(err){}}
-if(!endpoint){return;}
-var payload={event:name,niche_slug:slug,path:String(window.location.pathname||""),
-referrer:String(document.referrer||"").slice(0,300),
-utm_source:param("utm_source"),utm_medium:param("utm_medium"),
-utm_campaign:param("utm_campaign"),ts:new Date().toISOString()};
-for(var key in extra){
-if(Object.prototype.hasOwnProperty.call(extra,key)){payload[key]=extra[key];}
-}
-var body=JSON.stringify(payload);
-try{
-if(navigator.sendBeacon&&window.Blob){
-if(navigator.sendBeacon(endpoint,new Blob([body],{type:"application/json"}))){return;}
-}
-}catch(err){}
-try{
-if(window.fetch){
-window.fetch(endpoint,{method:"POST",body:body,keepalive:true,mode:"no-cors",
-headers:{"Content-Type":"application/json"}});
-}
-}catch(err){}
-}
-var marks=[25,50,75,100];
-var hit={};
-function depth(){
-var doc=document.documentElement;
-var height=Math.max(doc.scrollHeight,(document.body&&document.body.scrollHeight)||0);
-var view=window.innerHeight||doc.clientHeight||0;
-if(!height||height<=view){return 100;}
-var seen=(window.pageYOffset||doc.scrollTop||0)+view;
-return Math.min(100,Math.round(seen*100/height));
-}
-function onScroll(){
-var percent=depth();
-for(var index=0;index<marks.length;index++){
-var mark=marks[index];
-if(percent>=mark&&!hit[mark]){hit[mark]=1;send("scroll_depth",{percent:mark});}
-}
-}
-function ctaFrom(target){
-var walk=target;
-while(walk&&walk!==document){
-if(walk.getAttribute&&walk.tagName&&String(walk.tagName).toLowerCase()==="a"){
-var href=String(walk.getAttribute("href")||"");
-if(href.indexOf("amazon.com/dp/")>-1){
-return {asin:String(walk.getAttribute("data-asin")||""),
-product_title:String(walk.getAttribute("data-product-title")||""),
-position:String(walk.getAttribute("data-position")||"")};
-}
-}
-walk=walk.parentNode;
-}
-return null;
-}
-document.addEventListener("click",function(ev){
-try{var cta=ctaFrom(ev.target);if(cta){send("amazon_cta_click",cta);}}catch(err){}
-},false);
-document.addEventListener("submit",function(ev){
-try{
-var form=ev.target;
-var action=form&&form.getAttribute?String(form.getAttribute("action")||""):"";
-if(action){send("lead_submit",{form_action:action});}
-}catch(err){}
-},false);
-if("addEventListener" in window){
-window.addEventListener("scroll",function(){try{onScroll();}catch(err){}},{passive:true});
-window.addEventListener("load",function(){try{onScroll();}catch(err){}});
-}
-try{send("page_view");}catch(err){}
-try{onScroll();}catch(err){}
-})();</script>
 </body>
 </html>

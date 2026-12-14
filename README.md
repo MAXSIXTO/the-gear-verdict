@@ -20,8 +20,11 @@ edited directly and uploaded as they are.
 - Every page carries "As an Amazon Associate I earn from qualifying purchases." at the
   top and in the footer.
 - No price, no rating, no marketplace badge, no Amazon-hosted image.
-- No third-party script, font or tracker. The analytics block ships empty and sends
-  nothing.
+- One third-party script only: Google Analytics 4, loaded from `site/assets/analytics.js`.
+  The measurement ID (`G-NWVEETW3GG`) is a single constant at the top of that file. Change
+  it there and every page follows. The custom events are `outbound_affiliate_click`,
+  `product_card_click`, `product_card_view`, `video_play`, `site_search`, `scroll_90` and
+  `comparison_open`.
 
 ## Deploy
 
