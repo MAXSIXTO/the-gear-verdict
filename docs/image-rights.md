@@ -89,3 +89,4 @@ loaded but carried no licence line for third-party use. Nothing was taken.
 3. Fill `source_url`, `terms_line` and `credit` for that ASIN in the manifest.
 4. Swap the brand panel for `<img class="pcard-img">` in that card and keep the
    credit strip visible under the photo.
+
