@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Gear Verdict">
+  <rect width="64" height="64" rx="10" fill="#0f5132"/>
+  <path d="M14 40v-6a18 18 0 0 1 36 0v6" fill="none" stroke="#fdfbf6" stroke-width="5" stroke-linecap="round"/>
+  <rect x="9" y="36" width="11" height="17" rx="5" fill="#fdfbf6"/>
+  <rect x="44" y="36" width="11" height="17" rx="5" fill="#fdfbf6"/>
+</svg>
