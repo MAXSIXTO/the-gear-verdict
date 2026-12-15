@@ -7,9 +7,11 @@ Email tool: Brevo. Sources are listed at the bottom.
 
 On 2026-12-15 07:45 UTC every Brevo call from here returned HTTP 401
 `{"message":"Key not found","code":"unauthorized"}`: account info, lists,
-contacts, campaigns, templates, senders, events. The Brevo app is connected,
-but the saved API key is not valid any more. I could not read the list, the
-sender, the form settings or the automation.
+contacts, campaigns, templates, senders, events. Rechecked at 10:40 UTC:
+account info, contact lists, senders and sender domains all return 401
+"Key not found" again. The Brevo app is connected, but the saved API key is
+not valid any more. I could not read the list, the sender, the form settings
+or the automation.
 
 To give me access again: in Brevo open **Settings > SMTP & API > API keys**,
 create a new key, then reconnect the Brevo app on your side. With a working
@@ -42,8 +44,10 @@ Brevo replaces a free sender (for example @gmail.com) with an address at
 brevosend.com, and Microsoft marks or rejects mail that has no DMARC. This
 fits the missing Day-1 email on your test signup.
 
-1. Get a domain (for example `thegearverdict.com`) and one mailbox
-   (`maximo@yourdomain.com`). The freebuff.site address can not be
+1. Get a domain and one mailbox. The zero-cost plan is in
+   `docs/domain-plan.md`: a free DigitalPlat subdomain such as
+   `thegearverdict.dpdns.org`, free Cloudflare DNS, free Cloudflare Email
+   Routing to your Gmail. The freebuff.site address can not be
    authenticated for mail.
 2. In Brevo open **Senders > Domains** and start the domain setup: add the
    Brevo code, the DKIM record, and the DMARC record. Brevo gives the exact
@@ -122,10 +126,11 @@ From the Brevo Free plan FAQ:
 - **Lead magnet:** The 7-Point Gear Check (`gear-check.html`), one printable
   page. The signup box gives the link at once, so the visitor does not wait
   for email.
-- **Welcome series:** 6 emails in 14 days, all written in
-  `emails/welcome-sequence.txt`. Every email teaches one thing and ends with
-  one link to a page with Amazon links (Emails 4 and 6 link
-  `headphones-under-100`). Sign-off: Maximo.
+- **Welcome series:** 6 emails in 14 days, written in
+  `emails/welcome-sequence.txt` and formatted for Brevo in
+  `emails/templates/` (6 HTML files + `README.md` with paste steps).
+  Every email teaches one thing and ends with one link to a page with Amazon
+  links (Emails 4 and 6 link `headphones-under-100`). Sign-off: Maximo.
 - **After the series:** one broadcast campaign every 2 weeks to the whole
   list. Brevo path: **Marketing > Campaigns > Create campaign > Email >
   Regular**. Format: one verdict + one tip, one button to one page, same
@@ -163,8 +168,10 @@ Post titles copy the question people search: "Best headphones under $100",
 fridge". One hook in the first 2 seconds: the price band, the single
 question the page answers, or one spec number from the page.
 
-For the videos and pins I write the script, caption and pin text when the
-pipe is fixed. You record and post.
+Week 1 posts are written and ready to record and post:
+`docs/week-1-posts.md` (2 videos, 2 pins, with hook, script, caption and
+pin text). You record and post. Later weeks are written after week 1
+numbers arrive.
 
 ## Part D - Measure and decide (weekly)
 
@@ -204,7 +211,8 @@ Decision rules:
 Owner (dashboard, DNS, Associates login needed):
 
 1. Reconnect Brevo with a new API key (Settings > SMTP & API > API keys).
-2. Domain, mailbox, and Brevo domain authentication (A1).
+2. Domain, mailbox, and Brevo domain authentication (A1, full steps in
+   `docs/domain-plan.md`).
 3. Form mode = No confirmation, automation active (A2, A3).
 4. Sign up once on the live site and confirm the Day-1 email arrives (A4).
 5. Associates Central > Manage Your Websites: add
@@ -214,7 +222,7 @@ Owner (dashboard, DNS, Associates login needed):
 
 Me (once the Brevo key works):
 
-1. Build the 6 email templates in Brevo from `emails/*.txt`.
+1. Build the 6 email templates in Brevo from `emails/templates/*.html`.
 2. Build the automation steps and one draft broadcast campaign.
 3. Check the next test signup in Brevo: contact in the list, entered the
    automation, event `delivered`.
