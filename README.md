@@ -2,11 +2,16 @@
 
 Independent product reviews and comparisons for home and tech gear.
 
-Live site: https://the-gear-verdict-12l1m3.freebuff.site
+Live site: https://the-gear-verdict-jhmqvg.freebuff.site
+
+The live site is the funnel site: home, the headphones comparison, the free 7-point check,
+privacy, the five category pages, the five buying guides and the about page. The files in
+`site/` are the older version of the same brand and are kept for reference. They are not
+what the live site serves.
 
 ## What this repository holds
 
-- `site/` — the public site: eight pages, one stylesheet, `robots.txt`, `sitemap.xml`.
+- `site/` — the older version of the site: eight pages, one stylesheet, `robots.txt`, `sitemap.xml`.
 - `deploy/worker.js` — a six-line worker that hands every request to the uploaded assets.
 - `freebuff-manifest.json` — the deploy manifest for the host.
 
