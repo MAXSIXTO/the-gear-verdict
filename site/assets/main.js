@@ -5,6 +5,8 @@
  * 3. Shows a clear message when the endpoint is empty.
  * 4. Puts a page's own Amazon tracking ID into its links, when PAGE_TAGS in
  *    site-config.js has one for that page.
+ * 5. Sends the funnel events to GA4: outbound_affiliate_click,
+ *    product_card_click, product_card_view, comparison_open, scroll_90, signup.
  *
  * EMAIL SERVICE: Brevo (brevo.com). The endpoint above is the public form URL of
  * the Brevo form "Gear Verdict Signup", which adds the address to the list
@@ -52,6 +54,82 @@
   }
 
   applyPageTag();
+
+  // Funnel events. Each one is a no-op when gtag is absent (GA4_ID empty).
+  function amazonParams(a) {
+    return {
+      asin: a.getAttribute("data-asin") || "",
+      product_title: a.getAttribute("data-product-title") || "",
+      position: a.getAttribute("data-position") || "",
+      page_path: window.location.pathname,
+    };
+  }
+
+  // outbound_affiliate_click: every click on an amazon.com link.
+  // product_card_click: the same click when the link sits in a product card.
+  document.addEventListener(
+    "click",
+    function (event) {
+      var t = event.target;
+      var a = t && t.closest ? t.closest('a[href*="amazon.com/"]') : null;
+      if (!a) return;
+      track("outbound_affiliate_click", amazonParams(a));
+      if (a.closest(".verdict, .pcard, .card")) track("product_card_click", amazonParams(a));
+    },
+    true
+  );
+
+  // product_card_view: one event per card when half of it is on screen.
+  var cards = document.querySelectorAll(".verdict, .pcard, .card");
+  if (cards.length && "IntersectionObserver" in window) {
+    var seenCards = [];
+    var cardObserver = new IntersectionObserver(
+      function (entries) {
+        Array.prototype.forEach.call(entries, function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          if (seenCards.indexOf(el) !== -1) return;
+          seenCards.push(el);
+          cardObserver.unobserve(el);
+          var name = el.querySelector(".verdict-name, .pcard-title, h3");
+          track("product_card_view", {
+            product_title: name ? name.textContent.trim() : "",
+            page_path: window.location.pathname,
+          });
+        });
+      },
+      { threshold: 0.5 }
+    );
+    Array.prototype.forEach.call(cards, function (el) {
+      cardObserver.observe(el);
+    });
+  }
+
+  // comparison_open: the openable comparison tables on the buying guides.
+  Array.prototype.forEach.call(document.querySelectorAll("details.cmp"), function (d) {
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      track("comparison_open", {
+        table_name: d.getAttribute("data-table-name") || "",
+        page_path: window.location.pathname,
+      });
+    });
+  });
+
+  // scroll_90: once, when the reader passes 90% of the page.
+  var deepRead = false;
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (deepRead) return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= 0.9) {
+        deepRead = true;
+        track("scroll_90", { page_path: window.location.pathname });
+      }
+    },
+    { passive: true }
+  );
 
   function setMessage(form, state, html) {
     var box = form.querySelector(".form-msg");
