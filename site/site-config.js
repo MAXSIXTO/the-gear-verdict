@@ -19,4 +19,35 @@ window.SITE_CONFIG = {
    * for example "G-XXXXXXXXXX". Leave it empty ("") to load no analytics at all.
    */
   GA4_ID: "G-NWVEETW3GG",
+
+  /*
+   * Amazon Associates tag. Every Amazon link in the page files carries this tag.
+   */
+  ASSOCIATE_TAG: "maxmoneysix-20",
+
+  /*
+   * One Amazon tracking ID per page, so the Associates report shows which page
+   * earned the click. Leave a page empty ("") to keep ASSOCIATE_TAG there.
+   * Create the IDs first: Associates Central -> Account Settings -> Manage Your
+   * Tracking IDs -> Add Tracking ID (Amazon adds the -20 suffix itself). Then
+   * paste the exact string of each saved row here and deploy.
+   * The key is the page slug, the part of the URL with no .html and no slash.
+   */
+  PAGE_TAGS: {
+    "index": "",
+    "headphones-under-100": "",
+    "gear-check": "",
+    "home-backup-generators": "",
+    "home-espresso-coffee": "",
+    "home-security-smart-cameras": "",
+    "portable-power-solar": "",
+    "robot-vacuums-smart-home": "",
+    "best-generator-for-a-refrigerator": "",
+    "how-much-to-spend-on-an-espresso-machine": "",
+    "best-portable-power-station-for-a-refrigerator": "",
+    "portable-power-station-vs-generator": "",
+    "best-robot-vacuum-for-pet-hair": "",
+    "about": "",
+    "privacy": ""
+  },
 };

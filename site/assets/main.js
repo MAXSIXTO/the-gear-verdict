@@ -3,6 +3,8 @@
  * 1. Sends the signup form to the endpoint in site-config.js.
  * 2. Loads GA4 only when a measurement ID is set.
  * 3. Shows a clear message when the endpoint is empty.
+ * 4. Puts a page's own Amazon tracking ID into its links, when PAGE_TAGS in
+ *    site-config.js has one for that page.
  *
  * EMAIL SERVICE: Brevo (brevo.com). The endpoint above is the public form URL of
  * the Brevo form "Gear Verdict Signup", which adds the address to the list
@@ -28,6 +30,28 @@
   var cfg = window.SITE_CONFIG || {};
   var endpoint = (cfg.FORM_ENDPOINT || "").trim();
   var gaId = (cfg.GA4_ID || "").trim();
+  var tagByPage = cfg.PAGE_TAGS || {};
+
+  // Per-page Amazon tracking ID. The key in PAGE_TAGS is the page slug: the last
+  // part of the path with no .html. An empty or missing value leaves the tag that
+  // is already in the link untouched, so nothing breaks before the IDs exist.
+  function applyPageTag() {
+    var last = (window.location.pathname || "").split("/").pop() || "";
+    var key = last.replace(/\.html$/i, "") || "index";
+    var tag = (tagByPage[key] || "").trim();
+    if (!tag) return;
+    var links = document.querySelectorAll('a[href*="amazon.com/"]');
+    Array.prototype.forEach.call(links, function (a) {
+      try {
+        var url = new URL(a.getAttribute("href"), window.location.href);
+        if (!/(^|\.)amazon\.com$/i.test(url.hostname)) return;
+        url.searchParams.set("tag", tag);
+        a.setAttribute("href", url.toString());
+      } catch (e) {}
+    });
+  }
+
+  applyPageTag();
 
   function setMessage(form, state, html) {
     var box = form.querySelector(".form-msg");
