@@ -54,6 +54,4 @@ Product title comes from `data-product-title` when the link has it, else from th
 - Amazon Associates reports: tracking IDs `maxmoneysix-20-esp`, `-vac`, `-pow`, `-sec`, `-gen`
   do not exist yet (no Associates Central access). All links keep `tag=maxmoneysix-20`.
   Until the IDs exist, Amazon clicks cannot be split by page.
-- The old `docs/funnel.md` text still names the previous 8-page site
-  (the-gear-verdict-12l1m3) and says no tracker is installed. Those statements are out of date;
-  the per-page tracking ID table is still the plan.
+- `docs/funnel.md` describes the funnel stages and the per-page tracking ID plan for this site.
