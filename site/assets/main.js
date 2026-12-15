@@ -230,8 +230,8 @@
           setMessage(
             form,
             "ok",
-            "You are in. The checklist is on its way to your inbox. " +
-              'If you want it now, <a href="gear-check.html">open it here</a>.'
+            "You are in. " +
+              '<a href="gear-check.html"><strong>Open your 7-point checklist now &rarr;</strong></a>'
           );
           track("signup", { source: source });
         })
