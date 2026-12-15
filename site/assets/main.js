@@ -56,17 +56,25 @@
   applyPageTag();
 
   // Funnel events. Each one is a no-op when gtag is absent (GA4_ID empty).
+  function cardName(el) {
+    var n = el.querySelector("h2, h3, .pick-name, .product-kicker");
+    return n ? n.textContent.trim() : "";
+  }
+
   function amazonParams(a) {
+    var href = a.getAttribute("href") || "";
+    var dp = href.match(/\/dp\/([A-Z0-9]{10})/);
+    var card = a.closest(".verdict, .product");
     return {
-      asin: a.getAttribute("data-asin") || "",
-      product_title: a.getAttribute("data-product-title") || "",
+      asin: a.getAttribute("data-asin") || (dp ? dp[1] : ""),
+      product_title: a.getAttribute("data-product-title") || (card ? cardName(card) : ""),
       position: a.getAttribute("data-position") || "",
       page_path: window.location.pathname,
     };
   }
 
   // outbound_affiliate_click: every click on an amazon.com link.
-  // product_card_click: the same click when the link sits in a product card.
+  // product_card_click: the same click when the link sits in a pick or a card.
   document.addEventListener(
     "click",
     function (event) {
@@ -74,13 +82,15 @@
       var a = t && t.closest ? t.closest('a[href*="amazon.com/"]') : null;
       if (!a) return;
       track("outbound_affiliate_click", amazonParams(a));
-      if (a.closest(".verdict, .pcard, .card")) track("product_card_click", amazonParams(a));
+      if (a.closest(".verdict, .product") || a.classList.contains("cta")) {
+        track("product_card_click", amazonParams(a));
+      }
     },
     true
   );
 
   // product_card_view: one event per card when half of it is on screen.
-  var cards = document.querySelectorAll(".verdict, .pcard, .card");
+  var cards = document.querySelectorAll(".verdict, .product");
   if (cards.length && "IntersectionObserver" in window) {
     var seenCards = [];
     var cardObserver = new IntersectionObserver(
@@ -91,9 +101,8 @@
           if (seenCards.indexOf(el) !== -1) return;
           seenCards.push(el);
           cardObserver.unobserve(el);
-          var name = el.querySelector(".verdict-name, .pcard-title, h3");
           track("product_card_view", {
-            product_title: name ? name.textContent.trim() : "",
+            product_title: cardName(el),
             page_path: window.location.pathname,
           });
         });
