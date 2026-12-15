@@ -4,19 +4,37 @@ Independent product reviews and comparisons for home and tech gear.
 
 Live site: https://the-gear-verdict-jhmqvg.freebuff.site
 
-The live site is the funnel site: home, the headphones comparison, the free 7-point check,
-privacy, the five category pages, the five buying guides and the about page. The files in
-`site/` are the older version of the same brand and are kept for reference. They are not
-what the live site serves.
+The files in `site/` are the current site. A deploy of this repository serves exactly
+what the live URL above serves: home, the headphones comparison, the free 7-point
+check, privacy, about, the five category pages and the five buying guides.
 
 ## What this repository holds
 
-- `site/` — the older version of the site: eight pages, one stylesheet, `robots.txt`, `sitemap.xml`.
+- `site/` — the current 15-page site, plus one stylesheet, one script, `site-config.js`,
+  `favicon.svg`, `robots.txt` and `sitemap.xml`.
 - `deploy/worker.js` — a six-line worker that hands every request to the uploaded assets.
 - `freebuff-manifest.json` — the deploy manifest for the host.
 
 That is all. There is no build step and no tooling here: the files in `site/` are
 edited directly and uploaded as they are.
+
+## The 15 pages in `site/`
+
+- `index.html` — home
+- `headphones-under-100.html` — headphones under $100
+- `gear-check.html` — the free 7-point gear check
+- `about.html` — about this site and how we choose
+- `privacy.html` — privacy
+- `home-backup-generators.html` — category: home backup generators
+- `home-espresso-coffee.html` — category: home espresso and coffee
+- `home-security-smart-cameras.html` — category: home security and smart cameras
+- `portable-power-solar.html` — category: portable power and solar
+- `robot-vacuums-smart-home.html` — category: robot vacuums and smart home
+- `best-generator-for-a-refrigerator.html` — guide: backup generator for a refrigerator
+- `how-much-to-spend-on-an-espresso-machine.html` — guide: how much to spend on an espresso machine
+- `best-portable-power-station-for-a-refrigerator.html` — guide: power station for a refrigerator
+- `portable-power-station-vs-generator.html` — guide: power station vs generator
+- `best-robot-vacuum-for-pet-hair.html` — guide: robot vacuum for pet hair
 
 ## Rules the pages follow
 
@@ -25,11 +43,12 @@ edited directly and uploaded as they are.
 - Every page carries "As an Amazon Associate I earn from qualifying purchases." at the
   top and in the footer.
 - No price, no rating, no marketplace badge, no Amazon-hosted image.
-- One third-party script only: Google Analytics 4, loaded from `site/assets/analytics.js`.
-  The measurement ID (`G-NWVEETW3GG`) is a single constant at the top of that file. Change
-  it there and every page follows. The custom events are `outbound_affiliate_click`,
-  `product_card_click`, `product_card_view`, `video_play`, `site_search`, `scroll_90` and
-  `comparison_open`.
+- One third-party script only: Google Analytics 4. The measurement ID (`G-NWVEETW3GG`)
+  is the single constant `GA4_ID` in `site/site-config.js`, and `site/assets/main.js`
+  loads GA4 only when that constant is set. Change it there and every page follows.
+  The same file holds the signup form endpoint. The custom events are
+  `outbound_affiliate_click`, `product_card_click`, `product_card_view`, `video_play`,
+  `site_search`, `scroll_90` and `comparison_open`.
 
 ## Deploy
 
