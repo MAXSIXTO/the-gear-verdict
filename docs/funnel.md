@@ -77,12 +77,14 @@ connected Google Analytics account cannot read that property (see `docs/analytic
 value matches `G-...`; an empty value loads no analytics at all. Every page loads
 `site-config.js` and `assets/main.js`.
 
-What the site sends to GA4 (see `docs/analytics.md` for the full table):
+What the site sends to GA4 (see `docs/analytics.md` for the full table and the custom
+dimensions to register, so `asin`, `product_title`, `position`, `source` and `table_name`
+show in GA4 reports):
 
 | Event | When it fires | Parameters |
 |---|---|---|
 | `page_view` | Every page load (gtag `config` sends it) | GA4 defaults |
-| `product_card_view` | Half of a `.verdict` or `.product` card is on screen, once per card | `product_title`, `page_path` |
+| `product_card_view` | Half of a `.verdict` or `.product` card, or a guide top pick (`a.cta`), is on screen, once per element | `product_title`, `page_path` |
 | `product_card_click` | Click on an Amazon link inside a pick card, or on a `.cta` button | `asin`, `product_title`, `position`, `page_path` |
 | `outbound_affiliate_click` | Click on any `amazon.com` link | `asin`, `product_title`, `position`, `page_path` |
 | `comparison_open` | A `<details class="cmp">` table is opened | `table_name`, `page_path` |

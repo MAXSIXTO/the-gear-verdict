@@ -58,6 +58,8 @@
   // Funnel events. Each one is a no-op when gtag is absent (GA4_ID empty).
   // Card name: the product name on the first Amazon link in the card, else the heading.
   function cardName(el) {
+    var own = el.matches && el.matches("a[data-product-title]");
+    if (own) return el.getAttribute("data-product-title").trim();
     var link = el.querySelector('a[href*="amazon.com/"][data-product-title]');
     if (link) return link.getAttribute("data-product-title").trim();
     var n = el.querySelector("h2, h3, .pick-name, .product-kicker");
@@ -93,7 +95,13 @@
   );
 
   // product_card_view: one event per card when half of it is on screen.
-  var cards = document.querySelectorAll(".verdict, .product");
+  // Guide top picks are a.cta buttons outside the pick cards, so they count too.
+  var cards = Array.prototype.filter.call(
+    document.querySelectorAll(".verdict, .product, a.cta"),
+    function (el) {
+      return !(el.matches("a.cta") && el.closest(".verdict, .product"));
+    }
+  );
   if (cards.length && "IntersectionObserver" in window) {
     var seenCards = [];
     var cardObserver = new IntersectionObserver(

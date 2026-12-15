@@ -9,7 +9,7 @@ Script: `assets/main.js` (loads gtag when `GA4_ID` matches `G-...`).
 | Event | When it fires | Parameters |
 |---|---|---|
 | `page_view` | Every page load (gtag `config` sends it) | GA4 defaults |
-| `product_card_view` | Half of a `.verdict` or `.product` card is on screen (once per card) | `product_title`, `page_path` |
+| `product_card_view` | Half of a `.verdict` or `.product` card, or a guide top pick (`a.cta`), is on screen (once per element) | `product_title`, `page_path` |
 | `product_card_click` | Click on an Amazon link inside a pick card, or on a `.cta` button | `asin`, `product_title`, `position`, `page_path` |
 | `outbound_affiliate_click` | Click on any `amazon.com` link | `asin`, `product_title`, `position`, `page_path` |
 | `comparison_open` | A `<details class="cmp">` table is opened | `table_name`, `page_path` |
@@ -21,6 +21,30 @@ Product title comes from `data-product-title` when the link has it, else from th
 `position` comes from `data-position` (`top-pick`, `compare-1`, ...). All 107 Amazon links now
 carry all three attributes, including the 4 links on the headphones page
 (`hero` for the verdict button, `1` to `3` for the three product cards).
+
+## GA4 custom dimensions to register
+
+Event parameters only show as columns in GA4 reports after you register them as custom
+dimensions. Do this once in the owner's GA4 property (`G-NWVEETW3GG`):
+
+**Admin** (gear icon, bottom left) → **Data display** → **Custom definitions** →
+**Create custom dimension**. Scope: **Event**. Name: any clear label. Event parameter: the exact
+name below (lower case, underscore). Description: optional. Then **Save**.
+
+| Dimension name | Scope | Event parameter (exact) | Events it goes on |
+|---|---|---|---|
+| ASIN | Event | `asin` | `outbound_affiliate_click`, `product_card_click` |
+| Product title | Event | `product_title` | `product_card_view`, `product_card_click`, `outbound_affiliate_click` |
+| Position | Event | `position` | `product_card_click`, `outbound_affiliate_click` |
+| Signup source | Event | `source` | `signup` |
+| Comparison table | Event | `table_name` | `comparison_open` |
+
+`page_path` needs no custom dimension: GA4 records it on every event already, as
+**Page path** (Page location) in the standard reports.
+
+New dimensions can take up to 24–48 hours before they show in standard reports; the
+**Explore** reports show them right away. Custom dimensions do not fill backwards for earlier
+hits.
 
 ## Funnel stages and where each number comes from
 
@@ -38,7 +62,8 @@ carry all three attributes, including the 4 links on the headphones page
 - Headphones page: `product_card_view`, `outbound_affiliate_click`, `product_card_click`, `scroll_90` fired.
 - Robot vacuum guide page: `comparison_open` (`table_name: "Robot vacuum for pet hair"`),
   `outbound_affiliate_click` and `product_card_click` (`asin: B0GJ5S4V78`, `position: top-pick`),
-  `scroll_90` fired.
+  `scroll_90` fired; the top-pick button now fires `product_card_view`
+  (`product_title: "ECOVACS DEEBOT T90 Pro Omni"`) too.
 - Signup form on the robot vacuum guide: success message shown, `signup` event with
   `source: "best-robot-vacuum-for-pet-hair"` fired, Brevo endpoint replied 200.
 
