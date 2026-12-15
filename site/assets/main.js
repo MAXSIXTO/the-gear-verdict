@@ -56,7 +56,10 @@
   applyPageTag();
 
   // Funnel events. Each one is a no-op when gtag is absent (GA4_ID empty).
+  // Card name: the product name on the first Amazon link in the card, else the heading.
   function cardName(el) {
+    var link = el.querySelector('a[href*="amazon.com/"][data-product-title]');
+    if (link) return link.getAttribute("data-product-title").trim();
     var n = el.querySelector("h2, h3, .pick-name, .product-kicker");
     return n ? n.textContent.trim() : "";
   }
