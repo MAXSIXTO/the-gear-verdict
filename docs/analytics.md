@@ -18,8 +18,9 @@ Script: `assets/main.js` (loads gtag when `GA4_ID` matches `G-...`).
 
 ASIN comes from `data-asin` when the link has it, else from `/dp/<ASIN>` in the URL.
 Product title comes from `data-product-title` when the link has it, else from the card heading.
-`position` comes from `data-position` (`top-pick`, `compare-1`, ...); the headphones page has no
-`data-*` attributes, so its clicks send the ASIN and card label only.
+`position` comes from `data-position` (`top-pick`, `compare-1`, ...). All 107 Amazon links now
+carry all three attributes, including the 4 links on the headphones page
+(`hero` for the verdict button, `1` to `3` for the three product cards).
 
 ## Funnel stages and where each number comes from
 
